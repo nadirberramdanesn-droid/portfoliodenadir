@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Résultats</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+<h1>Résultats des courses</h1>
+</header>
+
+<nav>
+<a href="{{ url_for('index') }}">Accueil</a>
+<a href="{{ url_for('evenements') }}">Événements</a>
+<a href="{{ url_for('resultats') }}">Résultats</a>
+<a href="{{ url_for('infos') }}">Infos Pratiques</a>
+<a href="{{ url_for('contact') }}">Contact</a>
+</nav>
+
+<section>
+
+<h2>Résultats récents</h2>
+
+<ul>
+<li>Course Atlantique : Team Horizon</li>
+<li>Grand Prix Catamaran : Team Neptune</li>
+<li>Régate Océanique : Team Wave</li>
+</ul>
+
+</section>
+
+<footer>
+<p>Promenades en Catamaran</p>
+</footer>
+
+</body>
+
+</html>

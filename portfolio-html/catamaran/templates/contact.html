@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Catamarans</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f9ff;
+    margin: 0;
+    padding: 0;
+}
+header {
+    background-color: #0077b6;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+form {
+    background: white;
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+button {
+    background: #0077b6;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+canvas {
+    border: 1px solid black;
+}
+#error {
+    color: red;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Contactez-nous</h1>
+</header>
+
+<form id="contactForm" onsubmit="return validateForm()">
+    <input type="text" id="nom" name="nom" placeholder="Nom" required pattern="^[A-Za-zÀ-ÖØ-öø-ÿ\s]{2,50}$" title="Seulement lettres et espaces, 2 à 50 caractères">
+    
+    <input type="email" id="email" name="email" placeholder="Email" required pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" title="Entrez un email valide">
+
+    <input type="text" id="telephone" name="telephone" placeholder="Téléphone" required pattern="^[0-9]{10}$" title="10 chiffres requis">
+
+    <textarea id="message" name="message" placeholder="Votre message" required minlength="5"></textarea>
+
+    <p>Captcha :</p>
+    <canvas id="captchaCanvas" width="200" height="50"></canvas>
+    <input type="text" id="captchaInput" placeholder="Entrez le code" required>
+
+    <p id="error"></p>
+
+    <button type="submit">Envoyer</button>
+</form>
+
+<script>
+let captchaCode = "";
+
+// Génération simple du captcha
+function generateCaptcha() {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    captchaCode = "";
+    for (let i = 0; i < 6; i++) {
+        captchaCode += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+
+    const canvas = document.getElementById("captchaCanvas");
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.font = "30px Arial";
+    ctx.fillStyle = "black";
+    ctx.fillText(captchaCode, 30, 35);
+
+    // ajout de lignes de perturbation
+    for (let i = 0; i < 5; i++) {
+        ctx.strokeStyle = "gray";
+        ctx.beginPath();
+        ctx.moveTo(Math.random() * 200, Math.random() * 50);
+        ctx.lineTo(Math.random() * 200, Math.random() * 50);
+        ctx.stroke();
+    }
+}
+
+// Validation du formulaire
+function validateForm() {
+    const email = document.getElementById("email").value;
+    const telephone = document.getElementById("telephone").value;
+    const captchaInput = document.getElementById("captchaInput").value;
+    const error = document.getElementById("error");
+
+    const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const regexTel = /^[0-9]{10}$/;
+
+    if (!regexEmail.test(email)) {
+        error.textContent = "Email invalide.";
+        return false;
+    }
+    if (!regexTel.test(telephone)) {
+        error.textContent = "Téléphone invalide (10 chiffres requis).";
+        return false;
+    }
+    if (captchaInput.toUpperCase() !== captchaCode) {
+        error.textContent = "Captcha incorrect.";
+        generateCaptcha();
+        return false;
+    }
+
+    alert("Formulaire valide et prêt à envoyer !");
+    return true;
+}
+
+// Initialisation captcha
+generateCaptcha();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio – BERRAMDANE Nadir</title>
+
+  <!-- === STYLE AMÉLIORÉ === -->
+  <style>
+   :root {
+      --primary: #2F8F98;
+      --secondary: #56C6C6;
+      --dark: #1f2933;
+      --light: #f9fafb;
+      --glass: rgba(255, 255, 255, 0.75);
+      --shadow-soft: 0 10px 30px rgba(0,0,0,0.12);
+      --shadow-hover: 0 15px 40px rgba(0,0,0,0.18);
+      --radius-xl: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, #eef6f7, #ffffff);
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      padding: 70px 20px 90px;
+      position: relative;
+    }
+
+header h1 {
+  font-size: 2.5em;
+  margin: 0;
+}
+
+/* === NAVIGATION === */
+nav {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 20px;
+  box-shadow: var(--shadow-soft);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav a {
+  padding: 10px 20px;
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: 600;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* === CONTENU PRINCIPAL === */
+main {
+  max-width: 1200px; /* 🔥 plus large */
+  margin: 40px auto 60px; /* 🔥 enlève effet dézoom */
+  padding: 90px;
+  background: white;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  text-align: center;
+  color: var(--primary);
+  font-size: 2.2em;
+  margin-bottom: 30px;
+}
+
+h2 {
+  margin-top: 40px;
+  font-size: 1.6em;
+  color: var(--primary);
+  position: relative;
+  padding-left: 15px;
+}
+
+h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 5px;
+  height: 70%;
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  border-radius: 10px;
+}
+
+p {
+  margin: 15px 0;
+  font-size: 1.05em;
+  color: #374151;
+  text-align: justify;
+}
+
+/* === SECTION CV === */
+.cv-section {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.download-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 14px 36px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.download-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: var(--shadow-hover);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2.2em;
+  }
+
+  main {
+    margin: 20px;
+    padding: 30px;
+  }
+
+  nav a {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Bienvenue sur mon portfolio</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="Page 1.html">BTS SIO</a>
+    <a href="page 2.html">Projet</a>
+    <a href="page 3.html">Veille</a>
+     <a href="Stages.html">Stages</a>
+    <a href="page 4.html">Certification</a>
+    <a href="page 6.html">Contact</a>
+  </nav>
+
+  <main>
+    <h1>Bonjour !</h1>
+
+    <h2>À propos de moi</h2>
+    <p>
+      Je m’appelle BERRAMDANE Nadir, j’ai 19 ans Je suis actuellement étudiant à Joinville-le-Pont au Pôle STS Ensemble Sainte Marie en 2ère année de BTS SIO,
+      spécialité <strong>SLAM</strong> (Solutions Logicielles et Applications Métiers).
+    </p>
+
+    <h2>Mon parcours d’études</h2>
+    <p>
+      Après l’obtention de mon <strong>brevet des collèges</strong> en 2021, j’ai suivi un <strong>BAC PRO SN</strong>
+      de 2021 à 2024. J’ai ensuite intégré le <strong>BTS SIO SLAM</strong> en 2024 à l’Ensemble Sainte Marie à Joinville-le-Pont.
+    </p>
+    
+    <h2>Mes projections d'avenir</h2>
+    <p>
+      Après l’obtention de mon BTS je suis toujours indéscis entre entrer dans le monde du travail ou continué en license professionnelle.
+    </p>
+
+    <div class="cv-section">
+      <h2>Mon Curriculum Vitae</h2>
+      <a href="CV_Nadir_BERRAMDANE.pdf" class="download-btn" download>📄 Télécharger le CV</a>
+     
+    </div>
+  </main>
+
+</body>
+</html>

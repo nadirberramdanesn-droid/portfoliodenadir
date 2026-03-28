@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact</title>
+
+  <style>
+    :root {
+      --primary: #2F8F98;
+      --secondary: #56C6C6;
+      --dark: #1f2933;
+      --light: #f9fafb;
+      --glass: rgba(255, 255, 255, 0.75);
+      --shadow-soft: 0 10px 30px rgba(0,0,0,0.12);
+      --shadow-hover: 0 15px 40px rgba(0,0,0,0.18);
+      --radius-xl: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, #eef6f7, #ffffff);
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      padding: 70px 20px 90px;
+      position: relative;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: -60px;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      background: white;
+      border-radius: 100% 100% 0 0;
+    }
+
+    nav {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 20px;
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      padding: 10px 20px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 600;
+      border-radius: 999px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    main {
+      max-width: 800px;
+      margin: -60px auto 80px;
+      padding: 50px 40px;
+      background: white;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      animation: fadeUp 0.8s ease;
+      text-align: center;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 { color: var(--primary); font-size: 2.2em; margin-bottom: 20px; }
+    h2 { color: var(--primary); margin-bottom: 20px; }
+    p { font-size: 1.05em; color: #374151; margin-bottom: 30px; }
+
+    .contact-table {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: var(--shadow-soft);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .contact-table th,
+    .contact-table td {
+      padding: 15px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+      font-size: 1em;
+    }
+
+    .contact-table th {
+      background: var(--primary);
+      color: white;
+      width: 35%;
+    }
+
+    .contact-table a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .contact-table a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      main { margin: -40px 15px 60px; padding: 35px 20px; }
+      nav a { flex: 1 1 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Contact</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="Page 1.html">BTS SIO</a>
+    <a href="page 2.html">Projet</a>
+    <a href="Stages.html">Stages</a>
+    <a href="page 4.html">Certification</a>
+    <a href="page 3.html">Veille</a>
+    <a href="page 6.html">Contact</a>
+  </nav>
+
+  <main>
+    <h2>Contactez-moi</h2>
+    <p>Si vous avez une question, un projet ou souhaitez simplement échanger, n’hésitez pas à me laisser un message ci-dessous.</p>
+
+    <table class="contact-table">
+      <tr>
+        <th>Email</th>
+        <td><a href="mailto:nadir.berramdane.sn@gmail.com">nadir.berramdane.sn@gmail.com</a></td>
+      </tr>
+      <tr>
+        <th>Téléphone</th>
+        <td><a href="tel:+33766384533">+33 7 66 38 45 33</a></td>
+      </tr>
+      <tr>
+        <th>LinkedIn</th>
+        <td><a href="https://www.linkedin.com/in/nadir-berramdane-2517612b7/" target="_blank">linkedin.com/in/nadir-berramdane</a></td>
+      </tr>
+    </table>
+  </main>
+
+</body>
+</html>

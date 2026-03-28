@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Infos Pratiques</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+<h1>Informations pratiques</h1>
+</header>
+
+<nav>
+<a href="{{ url_for('index') }}">Accueil</a>
+<a href="{{ url_for('evenements') }}">Événements</a>
+<a href="{{ url_for('resultats') }}">Résultats</a>
+<a href="{{ url_for('infos') }}">Infos Pratiques</a>
+<a href="{{ url_for('contact') }}">Contact</a>
+</nav>
+
+<section>
+
+<h2>Conseils pour les participants</h2>
+
+<p>
+Préparez votre équipement nautique, vérifiez les conditions météo et
+respectez les règles de sécurité en mer.
+</p>
+
+<h2>Questions fréquentes</h2>
+
+<p>Quels équipements sont nécessaires ?</p>
+<p>Combinaison nautique, gilet de sauvetage et chaussures antidérapantes.</p>
+
+</section>
+
+<footer>
+<p>Promenades en Catamaran</p>
+</footer>
+
+</body>
+
+</html>
